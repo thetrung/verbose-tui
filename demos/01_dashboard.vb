@@ -36,7 +36,7 @@ Public Function main(argc As Integer, argv() As Pointer) As Integer
   tabs(2) = "3: About"
 
   Dim services(6) As String
-  services(0) = "[RUNNING] verbose-compiler   (v0.6.0, 32 MiB Arena)"
+  services(0) = "[RUNNING] verbose-compiler   (v0.13.0, 32 MiB Arena)"
   services(1) = "[RUNNING] verbose-raylib     (Raylib 5.x/6.x FFI)"
   services(2) = "[RUNNING] verbose-nvim-lsp   (Include-graph cache)"
   services(3) = "[RUNNING] verbose-pkg        (Serverless vpm)"
@@ -113,7 +113,7 @@ Public Function main(argc As Integer, argv() As Pointer) As Integer
 
       Case _ Then
         Dim aIn As TuiRect = TuiDrawBlock(ByRef buf, bodyR, "About verbose-tui", TUI_BORDER_ROUNDED, borderStyle, titleStyle)
-        Dim aboutTxt As String = "verbose-tui — Ratatui-inspired TUI framework for VerBose-Lang v0.6.0\n\n" &
+        Dim aboutTxt As String = "verbose-tui — Ratatui-inspired TUI framework for VerBose-Lang v0.13.0\n\n" &
           "Features:\n" &
           "  * Zero-GC Arena-backed double-buffered cell grid\n" &
           "  * Diffed 24-bit TrueColor ANSI rendering (zero flicker, no ncurses)\n" &

@@ -1,9 +1,10 @@
 # verbose-tui
 
-A **Ratatui-inspired**, zero-GC, double-buffered Terminal UI (TUI) framework for **[VerBose-Lang](https://github.com/thetrung/verbose-lang)** (`v0.6.0+`) — zero `ncurses` dependency, backed by an `Arena`-allocated cell grid and a tiny POSIX `termios`/`ioctl`/`poll` backend.
+A **Ratatui-inspired**, **100% pure VerBose-Lang** (`v0.13.0`, zero custom C files, zero `ncurses`) zero-GC, double-buffered Terminal UI (TUI) framework — backed by an `Arena`-allocated cell grid and direct native POSIX `termios`/`ioctl`/`poll` FFI (`src/tui_term.vb`).
 
 ## Features
 
+- **100% Pure VerBose POSIX Backend (`src/tui_term.vb`)**: Enters/restores raw mode and alternate screen, handles `SIGWINCH`/`SIGINT`/`SIGTERM`, encodes UTF-8 codepoints, polls input with timeout, and decodes arrow/navigation escape sequences via direct libc `Declare` FFI (zero C shims, zero `ncurses`).
 - **Zero-Flicker Double-Buffered Diff Renderer (`src/tui_buffer.vb`)**: Tracks front/back `TuiCell` grids in a deterministic `Arena`, skips unchanged cells, avoids redundant ANSI SGR escape sequences, and flushes each frame in a single POSIX `write()`.
 - **24-Bit TrueColor RGB & Styles (`src/tui_types.vb`)**: Full RGB foreground/background colors plus Bold, Dim, Underline, and Reverse attributes.
 - **Ratatui-Style Layout Engine (`src/tui_layout.vb`)**: `TuiRectMake`, `TuiRectInner`, `TuiSplitVFixed`, `TuiSplitV3`, `TuiSplitHPercent`, `TuiSplitVPercent`, and `TuiCenterRect`.
@@ -15,6 +16,8 @@ A **Ratatui-inspired**, zero-GC, double-buffered Terminal UI (TUI) framework for
   - `TuiDrawList` (scrollable selectable list with `▸` indicator)
   - `TuiDrawTabs` & `TuiDrawStatusBar`
 - **`vpm`-Ready Package (`verbose.toml`)**: Install into any project via `vpm add verbose-tui thetrung/verbose-tui`.
+
+See **[CACHE.md](CACHE.md)** for the full list of accessible types and functions.
 
 ## Quick Start
 
