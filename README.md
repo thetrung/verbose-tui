@@ -1,6 +1,6 @@
 # verbose-tui
 
-A **Ratatui-inspired**, **100% pure VerBose-Lang** (`v0.13.0`, zero custom C files, zero `ncurses`) zero-GC, double-buffered Terminal UI (TUI) framework — backed by an `Arena`-allocated cell grid and direct native POSIX `termios`/`ioctl`/`poll` FFI (`src/tui_term.vb`).
+A **Ratatui-inspired**, **100% pure VerBose-Lang** (`v0.18.3`, zero custom C files, zero `ncurses`) zero-GC, double-buffered Terminal UI (TUI) framework — backed by an `Arena`-allocated cell grid and direct native POSIX `termios`/`ioctl`/`poll` FFI (`src/tui_term.vb`).
 
 ## Features
 
