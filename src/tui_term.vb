@@ -28,7 +28,6 @@ Declare Function write(fd As Integer, buf As Pointer, count As Long) As Long
 Declare Function signal(sig As Integer, handler As Pointer) As Pointer
 Declare Function atexit(fn As Pointer) As Integer
 Declare Sub _exit(status As Integer)
-Declare Function strlen(s As Pointer) As Long
 Declare Function snprintf(buf As Pointer, sz As Long, fmt As Pointer, ...) As Integer
 
 Private Static g_origTermios As PosixTermios
@@ -55,7 +54,7 @@ Public Sub TuiTermShutdown()
     Return
   End If
   Dim restore As String = "\x1b[0m\x1b[?25h\x1b[?1049l"
-  TuiWriteAll(restore, strlen(restore))
+  TuiWriteAll(restore, StrLen(restore))
   tcsetattr(0, 2, ByRef g_origTermios)
   g_rawActive = 0
 End Sub
@@ -91,7 +90,7 @@ Public Function TuiTermInit() As Integer
   signal(15, AddressOf(TuiHandleSigInt))
 
   Dim enter As String = "\x1b[?1049h\x1b[?25l\x1b[2J\x1b[H"
-  TuiWriteAll(enter, strlen(enter))
+  TuiWriteAll(enter, StrLen(enter))
   Return 1
 End Function
 
